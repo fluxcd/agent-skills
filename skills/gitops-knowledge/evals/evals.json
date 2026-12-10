@@ -285,6 +285,37 @@
         "The GitHub App Secret sets githubAppClientID: Iv23liABCDEF, githubAppInstallationOwner: acme-corp and githubAppPrivateKey",
         "The GitHub App Secret does not set githubAppID (exactly one of githubAppID or githubAppClientID is allowed)"
       ]
+    },
+    {
+      "id": 16,
+      "prompt": "I want Claude Code to manage Flux on my clusters through the Flux MCP server. Give me the exact setup command for my laptop (kubeconfig at ~/.kube/config) in read-only mode for prod, and list which MCP tool names the agent would call to force a sync of the Kustomization apps/backend after I push to Git, including fetching the latest Git revision, and to pause it during a maintenance window. Also tell me which of those tools disappear in read-only mode.",
+      "expected_output": "claude mcp add with KUBECONFIG env and flux-operator-mcp serve --read-only; reconcile_flux_resource with with_source true; suspend_flux_reconciliation / resume_flux_reconciliation; those write tools are not registered in read-only mode.",
+      "files": [],
+      "expectations": [
+        "The setup uses the flux-operator-mcp binary with the 'serve' subcommand",
+        "The setup passes the --read-only flag",
+        "The setup sets KUBECONFIG to the kubeconfig path",
+        "The answer names reconcile_flux_resource as the tool to trigger the sync",
+        "The answer uses with_source: true (or equivalent) on reconcile_flux_resource to fetch the new Git revision in the same call",
+        "The answer does NOT instruct calling or present as available the non-existent tools reconcile_flux_source, reconcile_flux_kustomization or reconcile_flux_helmrelease (mentioning them only to say they don't exist is fine)",
+        "The answer names suspend_flux_reconciliation for pausing (and resume_flux_reconciliation to unpause)",
+        "The answer states that reconcile/suspend/resume tools are unavailable (not registered) when the server runs with --read-only"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "We want to run the Flux MCP server inside our staging cluster instead of on laptops, read-only, managed by Flux itself, and reach it from our workstations. Generate the Flux manifests and tell me how to connect Claude Code / Cursor to it, and what we lose compared to running it locally.",
+      "expected_output": "A ResourceSet (or OCIRepository + HelmRelease) deploying the flux-operator-mcp chart from oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator-mcp with readonly true; port-forward svc/flux-operator-mcp 9090 and http URL http://localhost:9090/mcp; kubeconfig context tools unavailable in-cluster.",
+      "files": [],
+      "expectations": [
+        "The manifests pull the chart from oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator-mcp via an OCIRepository with the Helm chart layerSelector",
+        "The HelmRelease uses apiVersion helm.toolkit.fluxcd.io/v2 and chartRef to the OCIRepository",
+        "The HelmRelease values set readonly: true",
+        "The connection instructions port-forward the flux-operator-mcp Service's port 9090 (the remote side of the forward is 9090, not 8080)",
+        "The client config uses the HTTP transport with a URL ending in /mcp whose port matches the local side of the port-forward",
+        "The answer does NOT configure the deprecated/removed sse transport",
+        "The answer states that kubeconfig context switching (get_kubeconfig_contexts / set_kubeconfig_context) is unavailable in-cluster, so one server per cluster is needed"
+      ]
     }
   ]
 }

@@ -1,5 +1,43 @@
 # gitops-knowledge
 
+## v0.5.0 (2026-12-10)
+
+Updates the MCP Server reference for Flux Operator v0.64.1: the current tool set, server flags, transports, read-only mode and in-cluster deployment. The suite grows from 161 to 176 assertions with two new evals, `mcp-setup-tools` and `mcp-in-cluster`. One run per eval per configuration. Executors used Flux CLI v2.10.1; evals 1-8 and 15-17 graded per assertion by `claude-opus-5-5`, evals 9-14 graded programmatically.
+
+Model: `claude-sonnet-5-5`
+
+**Results**
+
+| Eval | With Skill | Baseline | Delta |
+|------|-----------|----------|-------|
+| OCI Helm chart | 11/11 (100%) | 8/11 (73%) | +27% |
+| ResourceSet preview envs | 15/15 (100%) | 15/15 (100%) | 0% |
+| Notifications | 16/16 (100%) | 13/16 (81%) | +19% |
+| Image automation | 9/9 (100%) | 9/9 (100%) | 0% |
+| FluxInstance + ResourceSets | 15/15 (100%) | 14/15 (93%) | +7% |
+| Terraform bootstrap | 12/12 (100%) | 7/12 (58%) | +42% |
+| Gitless publish pipeline | 14/14 (100%) | 14/14 (100%) | 0% |
+| Air-gapped 2.9 fields | 11/11 (100%) | 10/11 (91%) | +9% |
+| Add app in repo | 7/7 (100%) | 6/7 (86%) | +14% |
+| Debug broken overlay | 5/5 (100%) | 5/5 (100%) | 0% |
+| ResourceSet local render | 6/6 (100%) | 6/6 (100%) | 0% |
+| Monorepo delivery | 9/9 (100%) | 5/9 (56%) | +44% |
+| Staged Jobs | 9/9 (100%) | 3/9 (33%) | +67% |
+| Fleet scaffold | 10/10 (100%) | 2/10 (20%) | +80% |
+| Flux 2.10 features | 12/12 (100%) | 9/12 (75%) | +25% |
+| MCP setup and tools | 8/8 (100%) | 4/8 (50%) | +50% |
+| MCP in-cluster | 7/7 (100%) | 3/7 (43%) | +57% |
+| **Overall** | **176/176 (100%)** | **133/176 (76%)** | **+24%** |
+
+On the MCP evals the baseline called reconcile tools that don't exist, deployed the server without the Helm chart, and port-forwarded to the wrong Service and port.
+
+**Costs**
+
+| Metric | With Skill | Baseline |
+|--------|-----------|----------|
+| Mean duration | 26s | 25s |
+| Mean tokens | 61.9k | 48.4k |
+
 ## v0.4.0 (2026-10-26)
 
 Updates the skill for Flux 2.10: Alert and Provider at `notification.toolkit.fluxcd.io/v1` (the fields `v1` drops and the `v1beta3` deprecation), HelmRelease `spec.chart.kind: OCIRepository`, GitHub App `githubAppClientID`, ServiceAccount tokens for `generic` OCI sources, `.Changed.Summary` and `policyChangeDelay` for image automation, ArtifactGenerator cross-namespace artifacts and managed namespaces, object identity GA and the `serviceaccounts/token` RBAC change, SPIFFE mTLS, the `zoom`/`incident.io`/`mastodon` providers and the CLI TYPE/NAME arguments. The bundled field indexes are generated from Flux v2.10.0 and Flux Operator v0.62.0, including the notification `v1` indexes. The suite grows from 149 to 161 assertions with the new eval `flux-2.10-features`, and the `notifications` eval now expects `v1`. Eval 8 (`airgapped-2.9-fields`) now accepts either `spec.chartRef` or the 2.10 `spec.chart.kind: OCIRepository` template as the chart source. One run per eval per configuration. Executors used Flux CLI v2.10.0 and Flux Operator v0.62.0 with the schema catalog serving the Flux 2.10 schemas; evals 1-8 and 15 graded per assertion by `claude-opus-5-5`, evals 9-14 graded programmatically.
