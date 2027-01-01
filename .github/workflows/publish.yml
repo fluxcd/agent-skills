@@ -18,7 +18,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install flux
-        uses: controlplaneio-fluxcd/flux-operator/actions/setup@f0962426db6f74f1a1e39432957136bb1d5ff537 # v0.64.0
+        uses: controlplaneio-fluxcd/flux-operator/actions/setup@532dbb923b477738d214cf78cf4dae8638e624d1 # v0.65.0
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Login to GitHub Container Registry
